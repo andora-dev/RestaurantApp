@@ -1,0 +1,53 @@
+Screen:
+    id: restaurant_screen
+    name: 'restaurantScreen'
+    MDCard:
+        md_bg_color: 0,0,0,0
+        size_hint: None, None
+        size: 800, 600
+        padding: [0, 200, 0, 20]
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        orientation: 'vertical'
+
+        MDBoxLayout:
+            id: general_box_layout
+            size_hint_y: None
+            height: self.minimum_height
+            orientation: 'horizontal'
+            padding: [50,0,0,0]
+
+            MDBoxLayout:
+                id: text_field_box_layout
+                padding: 10
+                spacing: 10
+                orientation: 'vertical'
+                MDTextField:
+                    id: id_text_field
+                    hint_text: 'Enter ID'
+                MDTextField:
+                    id: name_text_field
+                    hint_text: 'Enter Name'                  
+                MDTextField:
+                    id: name_text_field
+                    hint_text: 'Enter Price'
+                MDTextField:
+                    id: name_text_field
+                    hint_text: 'Enter Quantity'
+                MDTextField:
+                    id: name_text_field
+                    hint_text: 'Enter Size'                 
+                 
+            MDBoxLayout:
+                id: button_box_layout
+                padding: dp(10)
+                spacing: dp(10)
+                orientation: 'vertical'
+                MDRectangleFlatButton:
+                    text: 'Add'
+                    on_release: app.add_product()
+                MDRectangleFlatButton:
+                    text: 'Update'
+                    on_release: app.update_product()
+                MDRectangleFlatButton:
+                    text: 'Delete'
+                    on_release: app.delete_product()
